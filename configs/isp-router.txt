@@ -1,0 +1,60 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname ISP_ROUTER
+!
+enable secret 5 <removed>
+!
+ip cef
+no ipv6 cef
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+!
+interface GigabitEthernet0/0
+ description To_LIB_ROUTER
+ ip address 10.10.10.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description To_Server_Switch
+ ip address 10.20.0.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 10.0.0.0 255.255.255.0 10.10.10.2 
+ip route 192.168.10.0 255.255.255.0 10.10.10.2 
+ip route 192.168.20.0 255.255.255.0 10.10.10.2 
+ip route 192.168.30.0 255.255.255.0 10.10.10.2 
+ip route 192.168.40.0 255.255.255.0 10.10.10.2 
+!
+ip flow-export version 9
+!
+banner motd #Unauthorized access is prohibited#
+!
+line con 0
+ password 7 <removed>
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 <removed>
+ login
+!
+end
